@@ -158,13 +158,29 @@ body {
 }
 .parceiro-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .parceiro h3 { margin: 0; font: 700 26px/1.1 var(--titulo); }  /* nome da marca em destaque */
-/* Botão da loja: largura toda, só contorno (o botão cheio é só o da plataforma) */
+/* Botão da loja: mesmo formato do botão principal (texto à esquerda, seta num círculo à direita),
+   mas na cor da marca parceira e com fundo só levemente tingido.
+   Assim fica caprichado sem disputar com o único botão cheio, o da plataforma. */
 .loja {
-  display: flex; justify-content: center; align-items: center; gap: 8px;
-  margin-top: 14px; min-height: 52px; border-radius: 10px;
-  font: 700 15px var(--texto); text-decoration: none;
-  color: var(--branco); border: 2px solid var(--marca-destaque);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 14px; min-height: 56px; padding: 10px 10px 10px 18px;
+  border-radius: 12px;
+  font: 700 15px var(--texto); text-decoration: none; color: var(--branco);
+  border: 1.5px solid var(--marca-destaque);
+  background: rgba(255,255,255,.04);                                         /* reserva p/ navegador antigo */
+  background: color-mix(in srgb, var(--marca-destaque) 14%, transparent);   /* tom da marca bem suave */
+  transition: background .2s, transform .15s;
 }
+.loja-seta {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--marca-destaque); color: var(--marca-escura);            /* círculo cheio na cor da marca */
+  transition: transform .2s;
+}
+.loja:hover { background: color-mix(in srgb, var(--marca-destaque) 24%, transparent); }
+.loja:hover .loja-seta { transform: translate(2px, -2px); }                  /* a seta "aponta" para a loja */
+.loja:active { transform: scale(.98); }                                      /* resposta ao toque no celular */
+.loja:focus-visible { outline: 2px solid var(--marca-destaque); outline-offset: 3px; }
 
 /* ---------- CARD "FALE COM NOSSO TIME" (suporte) ---------- */
 .suporte {
