@@ -1,0 +1,12 @@
+# =========================================================
+# .vercelignore — arquivos que vão para o GitHub, mas NÃO
+# devem virar endereço público no site.
+# Sem isto, qualquer um poderia abrir
+# anovasaude-links.vercel.app/README.md e ler a estratégia.
+# =========================================================
+README.md
+SEGURANCA.md
+.gitignore
+.vercelignore
+docs/
+OPERACAO.md

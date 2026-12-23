@@ -1,0 +1,70 @@
+# =========================================================
+# .gitignore — o que o Git NUNCA deve enviar para o GitHub
+# Cada linha é um padrão de arquivo/pasta. # = comentário.
+# Regra de ouro: se não é necessário para a página funcionar
+# e/ou tem senha, chave ou dado pessoal, fica de fora.
+# =========================================================
+
+# ---------- 1. SEGREDOS (o mais importante) ----------
+# Senhas, tokens e chaves de API (Meta, Hubla, Vercel, Google...)
+.env
+.env.*
+# o "!" libera: o arquivo-modelo, sem valores reais, pode subir
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+credentials*.json
+service-account*.json
+*secret*
+*segredo*
+*senha*
+*token*
+
+# ---------- 2. Vercel ----------
+# Criada pela Vercel CLI: liga a pasta à SUA conta (IDs da organização e do projeto)
+.vercel/
+
+# ---------- 3. Arquivos do sistema (Mac e Windows) ----------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# ---------- 4. Editor (VS Code e outros) ----------
+# Configurações pessoais do seu editor, não da página
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------- 5. Dependências e lixo de ferramentas ----------
+# Se um dia usar npm (ex.: Lighthouse, minificador), essa pasta é recriada com "npm install"
+node_modules/
+npm-debug.log*
+*.log
+.cache/
+dist/
+.lighthouseci/
+
+# ---------- 6. Material interno que não é a página ----------
+# Coloque aqui rascunhos, PDFs de aprovação, planilhas de vendas,
+# prints com dados de alunos, exportações de leads etc.
+rascunhos/
+privado/
+interno/
+*.xlsx
+*.csv
+*.pdf
+*.zip
+*.psd
+*.ai
+*.fig
+
+# ---------- 7. Operação interna (fica só no Mac) ----------
+OPERACAO.md

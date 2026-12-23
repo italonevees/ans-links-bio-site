@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!--
+  Página de links da A Nova Saúde
+  Estrutura: HERO (foto do Dr. William em pé que se apaga num degradê azul e revela o botão principal)
+             → aula gratuita → "fale com nosso time" → marcas parceiras → carrossel → rodapé.
+  Arquivos: index.html (estrutura) · css/style.css (visual) · js/links.js (links e UTMs) · js/main.js (comportamento).
+-->
+<html lang="pt-BR">
+<head>
+  <!-- 1. Configurações básicas: acentos (UTF-8) e tela de celular -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Nova Saúde · Links</title>
+  <meta name="claude:search" content="Prévia de página de links estilo bio do Instagram para uma comunidade de saúde. Abre com a foto do fundador em pé que se dissolve num degradê azul-marinho e revela o título e o botão para entrar na comunidade; abaixo, um atalho para uma aula gratuita, outro para o suporte e cards das marcas parceiras com botão para a loja. Parecido com um Linktree premium.">
+  <meta name="description" content="Faça parte da comunidade mais saudável do Brasil. Plataforma A Nova Saúde, aula gratuita com o Dr. William Araujo, grupo VIP e suporte.">
+  <meta name="theme-color" content="#0D4A8A">  <!-- cor da barra do navegador no celular -->
+
+  <!-- Ícones: aba do navegador e tela inicial do iPhone -->
+  <link rel="icon" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <!-- ===== OPEN GRAPH: o "cartão" que aparece quando o link é compartilhado
+       (WhatsApp, Instagram, Facebook, LinkedIn). A imagem PRECISA de endereço completo (https://...).
+       ⏳ Trocar "anovasaude-links.vercel.app" pelo endereço final quando publicar. ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="A Nova Saúde">
+  <meta property="og:title" content="A Nova Saúde · Faça parte da comunidade mais saudável do Brasil">
+  <meta property="og:description" content="Plataforma, aula gratuita com o Dr. William Araujo, grupo VIP e suporte. Tudo em um só lugar.">
+  <meta property="og:url" content="https://anovasaude-links.vercel.app/">
+  <meta property="og:image" content="https://anovasaude-links.vercel.app/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr. William Araujo e o convite: Faça parte da comunidade mais saudável do Brasil">
+  <!-- Mesmo cartão no X/Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://anovasaude-links.vercel.app/">
+
+  <!-- 2. Fontes: Playfair Display (títulos) e Inter (texto), guardadas na pasta fonts/ do projeto
+       (não dependem mais do Google). "preload" pede os arquivos logo no início,
+       então o título já aparece na fonte certa, sem "pular". As regras @font-face estão no style.css. -->
+  <link rel="preload" href="fonts/playfair-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-italic-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- 3. Visual: todo o CSS fica no arquivo separado -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="pagina">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <!-- PERFORMANCE: a foto do topo é a primeira coisa que a pessoa vê.
+           fetchpriority="high" manda o navegador baixá-la antes de tudo.
+           width/height reservam o espaço, então a página não "pula" enquanto carrega. -->
+      <img class="hero-foto" src="img/hero.webp" alt="Dr. William Araujo, fundador da A Nova Saúde" width="960" height="1180" fetchpriority="high" decoding="async">
+      <img class="hero-logo" src="img/logo-ans-branco.webp" alt="A Nova Saúde" width="336" height="130">
+
+      <div class="hero-texto">
+        <p class="nome">Dr. William Araujo <span>· Fundador</span></p>
+        <h1 class="headline">Faça parte da comunidade <em>mais saudável do Brasil.</em></h1>
+        <p class="sub">Mais de 4.900 alunos aprendendo a entender o próprio corpo e a ter uma vida mais saudável.</p>
+
+      </div>
+    </header>
+
+    <!-- ===== PLATAFORMA: o card principal (o clique nº 1) =====
+         Mais forte que os parceiros porque tem: imagem da plataforma, borda ciano,
+         lista do que a pessoa recebe e o botão maior da página. -->
+    <section class="plataforma">
+      <p class="plat-rotulo">
+        <img src="img/favicon.png" alt="" width="20" height="20"> Plataforma A Nova Saúde
+      </p>
+      <!-- loading="lazy": só baixa quando a pessoa rola até perto. Usar em tudo que fica abaixo da primeira tela. -->
+      <img class="plat-print" src="img/plataforma.webp" alt="Área de cursos da plataforma A Nova Saúde, com trilhas por tema" width="960" height="577" loading="lazy" decoding="async">
+      <h2 class="plat-titulo">Trilhas, aulas e comunidade em um só lugar.</h2>
+      <ul class="plat-lista">
+        <li>Trilhas por tema: exames, fertilidade, microfisioterapia e mais</li>
+        <li>Comunidade com mais de 4.900 alunos ativos</li>
+        <li>Suporte do aluno dentro da plataforma</li>
+      </ul>
+      <!-- O link vem do js/links.js (data-link="plataforma") -->
+      <a class="botao" href="#" data-link="plataforma">
+        Quero entrar para A Nova Saúde
+        <span class="seta" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- ===== CAMPANHA ATIVA (escondida) =====
+         Liga e desliga no js/links.js (CAMPANHA.ativa). O conteúdo também vem de lá. -->
+    <section class="campanha" id="campanha" hidden>
+      <img class="camp-img" src="" alt="" width="120" height="176">
+      <div class="info">
+        <p class="camp-rotulo"></p>
+        <h2 class="camp-titulo"></h2>
+        <p class="camp-texto"></p>
+        <a class="camp-botao" href="#"></a>
+      </div>
+    </section>
+
+    <!-- ===== AULA GRATUITA: degrau mais leve para quem ainda não vai comprar ===== -->
+    <!-- O link vem do js/links.js (data-link="aulaGratuita") -->
+    <a class="suporte aula" href="#" data-link="aulaGratuita">
+      <span class="suporte-icone" aria-hidden="true">
+        <!-- ícone play -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      </span>
+      <span class="info">
+        <strong>Assista a uma aula gratuita</strong>
+        <small>Conheça o jeito do Dr. William ensinar antes de entrar</small>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+
+    <!-- ===== GRUPO VIP ===== -->
+    <!-- O link vem do js/links.js (data-link="grupoVip") -->
+    <a class="suporte" href="#" data-link="grupoVip">
+      <span class="suporte-icone" aria-hidden="true">
+        <!-- ícone estrela -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+      </span>
+      <span class="info">
+        <strong>Entre para o grupo VIP</strong>
+        <small>Receba primeiro as novidades e ações da A Nova Saúde</small>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+
+    <!-- ===== FALE COM NOSSO TIME (suporte) ===== -->
+    <!-- O link vem do js/links.js (SUPORTE: número do WhatsApp + mensagem pronta) -->
+    <a class="suporte" href="#" data-link="suporte">
+      <span class="suporte-icone" aria-hidden="true">
+        <!-- ícone balão de conversa -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+      </span>
+      <span class="info">
+        <strong>Fale com nosso time</strong>
+        <small>Dúvidas sobre acesso, compras ou a plataforma</small>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+
+    <!-- ===== MARCAS PARCEIRAS ===== -->
+    <section class="lista">
+      <h2 class="lista-titulo">Nossas marcas parceiras</h2>
+      <p class="lista-sub">Marcas que caminham junto com a A Nova Saúde.</p>
+
+      <!-- Um card por marca. Para adicionar outra marca, copie um <article> inteiro e troque nome e link. -->
+      <article class="parceiro vermefree">
+        <img class="parceiro-foto" src="img/vermefree.webp" alt="Produtos VermeFree" width="960" height="480" loading="lazy" decoding="async">
+        <div class="parceiro-corpo">
+        <div class="parceiro-topo">
+          <h3>VermeFree</h3>
+        </div>
+        <a class="loja" href="#" data-link="vermefree">Conhecer a VermeFree</a>
+        </div>
+      </article>
+
+      <article class="parceiro botanika">
+        <img class="parceiro-foto" src="img/botanika.webp" alt="Produtos Botanika" width="960" height="480" loading="lazy" decoding="async">
+        <div class="parceiro-corpo">
+        <div class="parceiro-topo">
+          <h3>Botanika</h3>
+        </div>
+        <a class="loja" href="#" data-link="botanika">Conhecer a Botanika</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== CARROSSEL DE PRODUTOS (faixa que passa sozinha) =====
+         Como funciona: a lista aparece DUAS vezes, lado a lado (o JS no fim copia).
+         A animação empurra tudo para a esquerda até a metade (-50%).
+         Nesse ponto a 2ª cópia está exatamente onde a 1ª começou, e a animação recomeça: parece infinito. -->
+    <section class="vitrine">
+      <p class="vitrine-sub">Protocolos, guias e workshops do Dr. William.</p>
+      <div class="faixa">
+        <ul class="trilho" id="trilho">
+          <li><img src="img/capas/protocolo-zero-toxina.webp" alt="Protocolo Zero Toxina" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/guia-da-imunidade.webp" alt="Guia da Imunidade" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/manual-da-suplementacao.webp" alt="Manual da Suplementação" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/protocolo-saude-da-mulher.webp" alt="Protocolo Saúde da Mulher" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/manual-da-desparasitacao.webp" alt="Manual da Desparasitação" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/workshop-de-exames.webp" alt="Workshop de Exames" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/ebook-120-receitas.webp" alt="Ebook 120 Receitas" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/checklist-saude-feminina.webp" alt="Checklist da Saúde Feminina" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/a-triade-da-saude.webp" alt="A Tríade da Saúde" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/protocolo-6-em-6.webp" alt="Protocolo 6 em 6" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/guia-bebe-saudavel.webp" alt="Guia do Bebê Saudável" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/app-examcare.webp" alt="App ExamCare" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/manual-da-longevidade.webp" alt="Manual da Longevidade" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/curso-maternidade-inteligente.webp" alt="Curso Maternidade Inteligente" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/checklist-100-dias.webp" alt="Checklist 100 dias pré-concepção" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/combo-acervo-da-saude.webp" alt="Combo Acervo da Saúde" width="120" height="176" loading="lazy" decoding="async"></li>
+          <li><img src="img/capas/guia-gestacao-saudavel.webp" alt="Guia da Gestação Saudável" width="120" height="176" loading="lazy" decoding="async"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="rodape">
+      <a href="https://www.instagram.com/drwilliamaraujo/" data-link="instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        @drwilliamaraujo
+      </a>
+      <p>A Nova Saúde · Dr. William Araujo · CRM-MG 76.962<br>Conteúdo educativo. Não substitui a consulta médica.</p>
+    </footer>
+  </main>
+
+  <!-- ===== JS: o comportamento fica no arquivo separado ===== -->
+  <script src="js/links.js"></script>  <!-- 1º: os dados (links, UTMs, campanha) -->
+  <script src="js/main.js"></script>   <!-- 2º: o comportamento que usa esses dados -->
+</body>
+</html>

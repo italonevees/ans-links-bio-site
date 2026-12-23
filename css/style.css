@@ -1,0 +1,245 @@
+/* =========================================================
+   style.css — visual da página de links da A Nova Saúde
+   Tudo o que é COR, TAMANHO, POSIÇÃO e ANIMAÇÃO mora aqui.
+   O index.html só tem a estrutura (o conteúdo).
+   ========================================================= */
+
+/*
+  VOICE: premium e direto, como as artes da marca.
+  IDEA: capa de revista: o fundador em pé, a foto se apaga no azul da marca e revela o convite.
+  PICTURE: a foto de terno com fundo de madeira, de ponta a ponta no topo.
+  COLOUR and TYPE: azul-marinho #0D4A8A dominante, azul médio #1A6CB5 de apoio, ciano do logo só no botão. Playfair + Inter.
+  LAYOUT: uma coluna (até 480px), texto à esquerda, tudo sobre o azul.
+*/
+
+/* FONTES LOCAIS (pasta fonts/): os arquivos vieram do Google Fonts, só com os
+   caracteres do português (subset "latin"), por isso são leves.
+   A Inter é "variável": um arquivo só serve todos os pesos (400 a 700).
+   font-display: swap = se a fonte atrasar, mostra o texto numa fonte do sistema e troca depois. */
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../fonts/playfair-700-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: swap;
+  src: url('../fonts/playfair-italic-500-latin.woff2') format('woff2');
+}
+
+/* 3. VARIÁVEIS: mudou aqui, muda na página toda */
+:root {
+  color-scheme: dark;
+  --azul-escuro: #0D4A8A;
+  --azul-medio:  #1A6CB5;
+  --ciano:       #04B4FC;  /* cor do átomo do logo: só no botão principal */
+  --marinho:     #002A40;  /* texto sobre o ciano */
+  --branco:      #FFFFFF;
+  --titulo: "Playfair Display", Georgia, serif;
+  --texto:  "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: #082F5A;      /* azul bem escuro nas laterais (telas grandes) */
+  color: var(--branco);
+  font: 16px/1.5 var(--texto);
+}
+
+/* 4. COLUNA CENTRAL com largura de celular */
+.pagina { max-width: 480px; margin: 0 auto; background: var(--azul-escuro); min-height: 100vh; }
+
+/* ---------- HERO: foto + degradê + título + botão ---------- */
+.hero {
+  position: relative;            /* base para posicionar o degradê e o texto por cima */
+  aspect-ratio: 960 / 1180;      /* mesma proporção da foto: a altura acompanha a largura */
+  min-height: 560px;
+}
+.hero-foto {
+  position: absolute; inset: 0;  /* a foto ocupa o hero inteiro */
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;   /* garante o rosto sempre visível */
+}
+/* O DEGRADÊ: transparente em cima, azul da marca embaixo.
+   É uma camada (::after) por cima da foto. Mexa nas % para apagar mais cedo ou mais tarde. */
+.hero::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(13, 74, 138, 0)   28%,
+    rgba(13, 74, 138, .8)  50%,
+    rgba(13, 74, 138, 1)   68%);
+}
+.hero-logo {
+  position: absolute; z-index: 1;  /* z-index: fica acima do degradê */
+  top: 20px; left: 24px;
+  width: 112px; height: auto;
+}
+.hero-texto {
+  position: absolute; z-index: 1;
+  left: 24px; right: 24px; bottom: 28px;
+}
+.nome { margin: 0; font-size: 14px; font-weight: 600; }
+.nome span { font-weight: 400; opacity: .8; }
+.headline { font: 700 34px/1.08 var(--titulo); margin: 10px 0 12px; text-wrap: balance; }
+.headline em { font-weight: 500; color: #9ED8FF; }  /* 2ª parte em itálico, azul claro */
+.sub { margin: 0 0 20px; font-size: 15px; opacity: .9; }
+
+/* Botão principal: o único lugar com o ciano */
+.botao {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: var(--ciano); color: var(--marinho);
+  text-decoration: none; font-weight: 700; font-size: 16px;
+  padding: 14px 14px 14px 20px; min-height: 56px;
+  border-radius: 12px;
+}
+.botao .seta {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid var(--marinho); display: grid; place-items: center;
+}
+
+/* ---------- CARD DA PLATAFORMA (destaque principal) ---------- */
+.plataforma {
+  margin: 0 20px 8px;
+  padding: 18px;
+  background: #07090F;                 /* preto da própria plataforma */
+  border: 2px solid var(--ciano);      /* borda ciano = "este é o principal" */
+  border-radius: 20px;
+}
+.plat-rotulo { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 13px; font-weight: 700; color: var(--ciano); }
+.plat-print { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(4,180,252,.35); }
+.plat-titulo { font: 700 26px/1.12 var(--titulo); margin: 18px 0 10px; text-wrap: balance; }
+.plat-lista { margin: 0 0 18px; padding: 0; list-style: none; font-size: 15px; }
+.plat-lista li { position: relative; padding: 5px 0 5px 26px; opacity: .92; }
+.plat-lista li::before {               /* "check" desenhado só com CSS */
+  content: ""; position: absolute; left: 4px; top: 10px;
+  width: 10px; height: 6px;
+  border-left: 2.5px solid var(--ciano); border-bottom: 2.5px solid var(--ciano);
+  transform: rotate(-45deg);
+}
+.plataforma .botao { min-height: 64px; font-size: 17px; }
+/* Movimento único da página: o botão "respira" devagar para puxar o olho */
+@keyframes respira { 0%, 100% { outline: 0 solid rgba(4,180,252,.5); } 50% { outline: 6px solid rgba(4,180,252,0); } }
+.plataforma .botao { animation: respira 2.4s ease-out infinite; outline-offset: 0; }
+@media (prefers-reduced-motion: reduce) { .plataforma .botao { animation: none; } }
+
+/* ---------- MARCAS PARCEIRAS ---------- */
+.lista { padding: 28px 20px 0; }
+.lista-titulo { font: 700 26px/1.12 var(--titulo); margin: 0 0 8px; text-wrap: balance; }
+.lista-sub { margin: 0 0 4px; font-size: 15px; opacity: .9; }
+
+/* Cada marca tem as SUAS cores, guardadas em variáveis na própria classe */
+.botanika  { --marca: #052574; --marca-escura: #05123C; --marca-destaque: #6F8BFF; }
+.vermefree { --marca: #2F4317; --marca-escura: #0E140C; --marca-destaque: #8CC63F; }
+
+.parceiro {
+  border-radius: 16px;
+  overflow: hidden;                 /* corta a foto nos cantos arredondados */
+  margin-top: 16px;
+  background: var(--marca-escura);
+}
+.parceiro-foto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; }  /* foto mais baixa: parceiro é secundário */
+
+/* O DEGRADÊ da marca: sobe por cima da foto (margem negativa)
+   e vai do transparente até a cor escura da marca. */
+.parceiro-corpo {
+  position: relative;
+  margin-top: -50px;
+  padding: 40px 18px 18px;
+  background: linear-gradient(to bottom,
+    transparent 0,
+    var(--marca-escura) 46px,
+    var(--marca-escura) 100%);
+}
+.parceiro-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.parceiro h3 { margin: 0; font: 700 26px/1.1 var(--titulo); }  /* nome da marca em destaque */
+/* Botão da loja: largura toda, só contorno (o botão cheio é só o da plataforma) */
+.loja {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  margin-top: 14px; min-height: 52px; border-radius: 10px;
+  font: 700 15px var(--texto); text-decoration: none;
+  color: var(--branco); border: 2px solid var(--marca-destaque);
+}
+
+/* ---------- CARD "FALE COM NOSSO TIME" (suporte) ---------- */
+.suporte {
+  display: flex; align-items: center; gap: 14px;
+  margin: 12px 20px 0; padding: 16px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 16px;
+  color: var(--branco); text-decoration: none;
+}
+.suporte-icone {
+  flex: none; width: 46px; height: 46px; border-radius: 12px;
+  background: rgba(255,255,255,.1); display: grid; place-items: center;
+}
+.suporte strong { display: block; font-size: 16px; }
+.suporte small { display: block; font-size: 14px; opacity: .8; }
+.suporte .info { flex: 1; }
+/* Aula gratuita: mesmo formato do suporte, mas com o ciano para ser o 2º clique mais forte */
+.aula { border-color: var(--ciano); }
+.aula .suporte-icone { background: var(--ciano); color: var(--marinho); }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--branco); outline-offset: 3px; }
+
+/* ---------- CARROSSEL DE PRODUTOS ---------- */
+.vitrine { padding: 36px 0 0; }
+.vitrine-titulo { font: 700 24px/1.15 var(--titulo); margin: 0 20px 4px; }
+.vitrine-sub { margin: 0 20px 18px; text-align: center; font: 700 24px/1.2 var(--titulo); text-wrap: balance; }
+.faixa {
+  overflow: hidden;                    /* esconde o que passa da tela */
+  /* apaga as pontas esquerda e direita (efeito de "sumir" na borda) */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.trilho {
+  display: flex; gap: 12px;
+  width: max-content;                  /* a fila fica do tamanho de todas as capas juntas */
+  margin: 0; padding: 0 0 0 12px; list-style: none;
+  animation: desliza 60s linear infinite;
+}
+.trilho img { display: block; width: 120px; height: 176px; object-fit: cover; border-radius: 10px; }
+@keyframes desliza { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* pausa quando a pessoa encosta o dedo ou o mouse */
+.faixa:hover .trilho, .faixa:active .trilho { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .trilho { animation: none; }
+  .faixa { overflow-x: auto; }         /* sem movimento: vira uma fila que a pessoa arrasta */
+}
+
+/* ---------- RODAPÉ ---------- */
+.rodape { padding: 28px 20px 40px; text-align: center; font-size: 13px; opacity: .85; }
+.rodape a { display: inline-flex; align-items: center; gap: 8px; color: var(--branco); font-size: 15px; text-decoration: none; min-height: 44px; }
+.rodape p { margin: 8px 0 0; }
+
+/* Só na PRÉVIA: marca link provisório */
+.provisorio { display: block; margin-top: 6px; font-size: 11px; font-weight: 600; color: #FFC2C2; }
+
+/* ---------- CAMPANHA ATIVA (aparece só quando ligada no links.js) ---------- */
+.campanha {
+  display: flex; gap: 14px; align-items: center;
+  margin: 12px 20px 0; padding: 14px;
+  border: 2px solid var(--branco); border-radius: 16px;
+}
+.campanha[hidden] { display: none; }    /* garante que some quando desligada */
+.camp-img { flex: none; width: 92px; height: 135px; object-fit: cover; border-radius: 10px; }
+.camp-rotulo { margin: 0; font-size: 12px; font-weight: 700; color: var(--ciano); }
+.camp-titulo { margin: 4px 0; font: 700 21px/1.15 var(--titulo); }
+.camp-texto { margin: 0 0 10px; font-size: 14px; opacity: .85; }
+.camp-botao {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border-radius: 10px; border: 2px solid var(--branco); color: var(--branco);  /* contorno: o único botão cheio é o da plataforma */
+  font-weight: 700; font-size: 15px; text-decoration: none;
+}
+
+/* ---------- LINK AINDA NÃO DEFINIDO (só na prévia) ---------- */
+/* Botão sem link no links.js ganha uma etiqueta "link provisório". */
+.sem-link { position: relative; }
+.sem-link::after {
+  content: "link provisório"; position: absolute; top: 6px; right: 10px;
+  font-size: 10px; font-weight: 700; color: #FFC2C2;
+}
